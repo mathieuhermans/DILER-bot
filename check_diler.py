@@ -19,6 +19,8 @@ def send_telegram(message):
     payload = {"chat_id": TELEGRAM_CHAT_ID, "text": message, "parse_mode": "HTML"}
     try:
         response = requests.post(url, json=payload, timeout=10)
+        print(f"Telegram Status: {response.status_code}")
+        print(f"Telegram Antwort: {response.text}")
         return response.ok
     except Exception as e:
         print(f"Telegram-Fehler: {e}")
